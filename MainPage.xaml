@@ -1,0 +1,168 @@
+<ContentPage
+    x:Class="PlcRegisterTool.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource Gray100}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="测试连接" Order="Secondary" Clicked="OnTestConnectionClicked" />
+        <ToolbarItem Text="新增" Order="Secondary" Clicked="OnAddClicked" />
+        <ToolbarItem Text="批量新增" Order="Secondary" Clicked="OnBulkClicked" />
+        <ToolbarItem Text="数值批量写入" Order="Secondary" Clicked="OnBatchWriteClicked" />
+        <ToolbarItem Text="粘贴地址" Order="Secondary" Clicked="OnPasteClicked" />
+        <ToolbarItem x:Name="SelectAllToolbarItem" Text="筛选全选" Order="Secondary" Clicked="OnSelectAllClicked" />
+        <ToolbarItem Text="本页全选" Order="Secondary" Clicked="OnSelectPageClicked" />
+        <ToolbarItem Text="清空选择" Order="Secondary" Clicked="OnClearSelectionClicked" />
+        <ToolbarItem x:Name="DeleteToolbarItem" Text="删除已选 (0)" Order="Secondary" Clicked="OnDeleteSelectedClicked" />
+        <ToolbarItem Text="导入配置" Order="Secondary" Clicked="OnImportConfigClicked" />
+        <ToolbarItem Text="导出配置" Order="Secondary" Clicked="OnExportConfigClicked" />
+        <ToolbarItem Text="断开" Order="Secondary" Clicked="OnDisconnectClicked" />
+    </ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="0">
+        <Grid Grid.Row="0" Padding="16,14,16,10" BackgroundColor="{StaticResource White}"
+              ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                <Label x:Name="PageTitle" Text="寄存器" FontSize="22" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray950}" />
+                <Label x:Name="PageSubtitle" Text="可配置的 V / M / AIW 监视与读写" FontSize="12" TextColor="{StaticResource Gray500}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Row="0" Grid.Column="1" HorizontalOptions="End" Spacing="2">
+                <Label x:Name="StatusLabel" Text="未连接" FontSize="13" WidthRequest="136" MaxLines="1"
+                       LineBreakMode="TailTruncation" HorizontalTextAlignment="End" TextColor="{StaticResource Tertiary}" />
+                <Label x:Name="FreshnessLabel" Text="尚无读取数据" FontSize="11" HorizontalTextAlignment="End" TextColor="{StaticResource Gray500}" />
+            </VerticalStackLayout>
+            <FlexLayout Grid.Row="1" Grid.ColumnSpan="2" Wrap="Wrap" Direction="Row"
+                        JustifyContent="Start" AlignItems="Start" Margin="0,12,0,0">
+                <FlexLayout.Resources>
+                    <ResourceDictionary>
+                        <Style TargetType="Button">
+                            <Setter Property="FontSize" Value="12" />
+                            <Setter Property="Padding" Value="10,8" />
+                            <Setter Property="Margin" Value="0,0,8,8" />
+                            <Setter Property="MinimumHeightRequest" Value="48" />
+                            <Setter Property="MinimumWidthRequest" Value="84" />
+                            <Setter Property="CornerRadius" Value="6" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                            <Setter Property="TextColor" Value="White" />
+                        </Style>
+                    </ResourceDictionary>
+                </FlexLayout.Resources>
+                    <Button x:Name="SettingsButton" Text="连接设置" Clicked="OnSettingsClicked" />
+                    <Button Text="扫描 PLC" Clicked="OnScanClicked" />
+                    <Button x:Name="ReadButton" Text="读取当前列表" Clicked="OnReadAllClicked" />
+                    <Button x:Name="SelectedReadButton" Text="循环已选 (0)" Clicked="OnSelectedReadClicked" />
+                    <Button x:Name="FilterButton" Text="筛选" Clicked="OnFiltersClicked" />
+            </FlexLayout>
+        </Grid>
+
+        <Border x:Name="SettingsPanel" Grid.Row="1" IsVisible="False" Margin="12,10,12,0" Padding="12"
+                MaximumHeightRequest="200"
+                BackgroundColor="{StaticResource White}" Stroke="{StaticResource Gray200}" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+            <ScrollView Orientation="Vertical">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="PLC 连接" FontFamily="OpenSansSemibold" FontSize="15" TextColor="{StaticResource Gray950}" />
+                <Label x:Name="LocalIpLabel" Text="本机 Wi-Fi IP：尚未检测" FontSize="13"
+                       TextColor="{StaticResource Primary}" LineBreakMode="WordWrap" />
+                <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                    <Label Text="IP" VerticalTextAlignment="Center" TextColor="{StaticResource Gray600}" />
+                    <Entry x:Name="IpEntry" Grid.Column="1" Placeholder="192.168.1.3" Keyboard="Url" ClearButtonVisibility="WhileEditing" />
+                    <Label Text="端口" Grid.Column="2" VerticalTextAlignment="Center" TextColor="{StaticResource Gray600}" />
+                    <Entry x:Name="PortEntry" Grid.Column="3" Placeholder="102" Keyboard="Numeric" />
+                    <Label Text="机架" Grid.Row="1" VerticalTextAlignment="Center" TextColor="{StaticResource Gray600}" />
+                    <Entry x:Name="RackEntry" Grid.Row="1" Grid.Column="1" Placeholder="0" Keyboard="Numeric" />
+                    <Label Text="插槽" Grid.Row="1" Grid.Column="2" VerticalTextAlignment="Center" TextColor="{StaticResource Gray600}" />
+                    <Entry x:Name="SlotEntry" Grid.Row="1" Grid.Column="3" Placeholder="1" Keyboard="Numeric" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="8">
+                    <Label Text="轮询(ms)" VerticalTextAlignment="Center" TextColor="{StaticResource Gray600}" />
+                    <Entry x:Name="PollEntry" Grid.Column="1" Placeholder="500" Keyboard="Numeric" />
+                    <Button Text="保存连接设置" Grid.Column="2" Grid.ColumnSpan="2" Clicked="OnSaveConnectionClicked" Padding="12,8" />
+                </Grid>
+                <Label Text="扫描只检查当前 Wi-Fi 网段的 TCP/S7 握手；不读取或写入 PLC 数据。" FontSize="11" TextColor="{StaticResource Gray500}" />
+                <Label Text="V 区按 S7-200 SMART 约定映射为 DB1；AIW/I 只读，Q 默认只读。" FontSize="11" TextColor="{StaticResource Gray500}" />
+            </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+
+        <Grid Grid.Row="2" Padding="12,10,12,12" RowDefinitions="Auto,*" RowSpacing="10">
+            <Border x:Name="FilterPanel" Grid.Row="0" IsVisible="False" Padding="12" Margin="0,0,0,4"
+                    MaximumHeightRequest="240" BackgroundColor="{StaticResource White}"
+                    Stroke="{StaticResource Gray200}" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+            <ScrollView Orientation="Vertical">
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="筛选和排序" FontSize="15" FontFamily="OpenSansSemibold"
+                           VerticalTextAlignment="Center" TextColor="{StaticResource Gray950}" />
+                    <Button Grid.Column="1" Text="清空筛选" Clicked="OnClearFiltersClicked" Padding="10,6" />
+                </Grid>
+                <Grid>
+                    <Entry x:Name="SearchEntry" Placeholder="搜索名称或地址" TextChanged="OnFilterChanged" ClearButtonVisibility="WhileEditing" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Picker x:Name="AreaPicker" Title="区域" SelectedIndexChanged="OnFilterChanged" />
+                    <Picker x:Name="SortPicker" Grid.Column="1" Title="排序" SelectedIndexChanged="OnFilterChanged" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Picker x:Name="TypeFilterPicker" Title="类型" SelectedIndexChanged="OnFilterChanged" />
+                    <Picker x:Name="AccessFilterPicker" Grid.Column="1" Title="权限" SelectedIndexChanged="OnFilterChanged" />
+                </Grid>
+            </VerticalStackLayout>
+            </ScrollView>
+            </Border>
+
+            <CollectionView x:Name="RegisterList" Grid.Row="1" SelectionMode="None" ItemsSource="{Binding}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24,60" Spacing="8" HorizontalOptions="Center">
+                        <Label Text="暂无可显示的点位" FontSize="18" FontFamily="OpenSansSemibold"
+                               HorizontalTextAlignment="Center" TextColor="{StaticResource Gray950}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource White}"
+                                Stroke="{StaticResource Gray200}" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="8" ColumnSpacing="8">
+                                <CheckBox Grid.RowSpan="2" VerticalOptions="Start" IsChecked="{Binding Selected, Mode=TwoWay}" CheckedChanged="OnSelectionChanged" Color="{StaticResource Primary}" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="15" TextColor="{StaticResource Gray950}" />
+                                    <Label Text="{Binding Address}" FontSize="12" TextColor="{StaticResource Gray500}" />
+                                    <Label Text="{Binding Definition.Group}" IsVisible="{Binding Definition.Group, Converter={StaticResource StringNotEmptyConverter}}"
+                                           FontSize="11" TextColor="{StaticResource Gray400}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding AccessText}" FontSize="12" TextColor="{StaticResource Primary}" VerticalTextAlignment="Center" />
+
+                                <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Picker ItemsSource="{Binding TypeOptions}" SelectedItem="{Binding SelectedTypeOption, Mode=TwoWay}" ItemDisplayBinding="{Binding Label}" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="End">
+                                        <Label Text="{Binding PlcValue}" FontSize="16" FontFamily="OpenSansSemibold" HorizontalTextAlignment="End" TextColor="{StaticResource Gray950}" />
+                                        <Label Text="PLC 当前值" FontSize="10" HorizontalTextAlignment="End" TextColor="{StaticResource Gray500}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <VerticalStackLayout Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Spacing="3">
+                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
+                                        <Entry Text="{Binding EditValue, Mode=TwoWay}" Placeholder="待写值" ClearButtonVisibility="WhileEditing" />
+                                        <Button Grid.Column="1" Text="读取" Clicked="OnReadRowClicked" Padding="10,6" />
+                                        <Button Grid.Column="2" Text="写入" Clicked="OnWriteRowClicked" IsEnabled="{Binding HasValidEdit}" Padding="10,6" />
+                                        <Button Grid.Column="3" Text="编辑" Clicked="OnEditRowClicked" Padding="10,6" />
+                                    </Grid>
+                                    <Label Text="{Binding Validation}" IsVisible="{Binding Validation, Converter={StaticResource StringNotEmptyConverter}}" FontSize="11" TextColor="{StaticResource Tertiary}" />
+                                </VerticalStackLayout>
+
+                                <ScrollView Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                                <HorizontalStackLayout Spacing="6">
+                                    <HorizontalStackLayout IsVisible="{Binding HasSignedUnsignedToggle}" Spacing="5">
+                                        <Label Text="解释" VerticalTextAlignment="Center" FontSize="11" TextColor="{StaticResource Gray500}" />
+                                        <Button Text="{Binding SignedLabel}" Clicked="OnSignedClicked" Padding="8,4" />
+                                        <Button Text="{Binding UnsignedLabel}" Clicked="OnUnsignedClicked" Padding="8,4" />
+                                        <Label Text="{Binding Comparison}" IsVisible="{Binding HasComparison}" VerticalTextAlignment="Center" FontSize="11" TextColor="{StaticResource Gray500}" />
+                                    </HorizontalStackLayout>
+                                    <Button Text="写入权限" IsVisible="{Binding CanConfigureWrite}" Clicked="OnToggleQWriteClicked" Padding="8,4" />
+                                </HorizontalStackLayout>
+                                </ScrollView>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

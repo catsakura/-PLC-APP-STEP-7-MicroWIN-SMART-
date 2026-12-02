@@ -1,0 +1,34 @@
+<ResourceDictionary>
+    <Color x:Key="Primary">#176B62</Color>
+    <Color x:Key="PrimaryDark">#70B9A5</Color>
+    <Color x:Key="PrimaryDarkText">#18302C</Color>
+    <Color x:Key="Secondary">#D5EEE6</Color>
+    <Color x:Key="SecondaryDarkText">#8BBEAE</Color>
+    <Color x:Key="Tertiary">#D18538</Color>
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Magenta">#D18538</Color>
+    <Color x:Key="MidnightBlue">#18302C</Color>
+    <Color x:Key="OffBlack">#1F2524</Color>
+    <Color x:Key="Gray100">#E9EFED</Color>
+    <Color x:Key="Gray200">#CFDBD8</Color>
+    <Color x:Key="Gray300">#AABCB8</Color>
+    <Color x:Key="Gray400">#839793</Color>
+    <Color x:Key="Gray500">#647570</Color>
+    <Color x:Key="Gray600">#44534F</Color>
+    <Color x:Key="Gray900">#1F2927</Color>
+    <Color x:Key="Gray950">#111917</Color>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}" />
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}" />
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}" />
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}" />
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}" />
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}" />
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}" />
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}" />
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}" />
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}" />
+</ResourceDictionary>

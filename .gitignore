@@ -1,0 +1,13 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+
+# OS-generated files
+.DS_Store
+# Build artifacts (APK is produced by the build, not stored in the repo)
+*.apk
