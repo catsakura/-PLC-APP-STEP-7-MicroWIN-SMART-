@@ -2,7 +2,7 @@
 
 独立的 .NET 11 MAUI Android 工程，目标为西门子 S7-200 SMART G2 CPU ST32。原项目 C:\Users\Administrator\Desktop\APP 未修改。本项目使用 S7netplus 0.20.0；默认 IP 192.168.1.3、TCP 102、机架 0、插槽 1。启动 APP 不自动连接 PLC，仅用户主动测试连接或读取后开始监视。
 
-当前 Android ARM64 预览版：1.4（versionCode 5）。安装包为项目根目录的 PLC-Register-Tool-Android-arm64-preview.apk，与旧预览版使用相同包名和开发调试证书，可在保留本地配置的前提下升级。
+当前 Android ARM64 预览版：1.4（versionCode 5）。安装包为 build/PLC-Register-Tool-Android-arm64-preview.apk（v1.4 发布包已随仓库入库），与旧预览版使用相同包名和开发调试证书，可在保留本地配置的前提下升级。
 
 ## Wi-Fi IP 扫描
 
