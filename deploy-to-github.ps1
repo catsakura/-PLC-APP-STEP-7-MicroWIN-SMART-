@@ -3,7 +3,7 @@
 # Usage: powershell -ExecutionPolicy Bypass -File deploy-to-github.ps1 [-RepoName NAME] [-DryRun]
 
 param(
-    [string]$RepoName = "smart-plc-debug-tool",
+    [string]$RepoName = "-PLC-APP-STEP-7-MicroWIN-SMART-",
     [switch]$DryRun
 )
 
