@@ -43,3 +43,5 @@ Windows 安装 .NET 11 MAUI 和 Android SDK，执行：
     dotnet publish .\PlcRegisterTool.csproj -f net11.0-android -c Release -r android-arm64 --no-restore -p:PublishReadyToRun=false -p:AndroidPackageFormats=apk
 
 生成的 APK 采用开发调试签名，仅供本机安装和测试，不正式分发。现场操作 Q/V/M 之前须核对目标 PLC 项目、互锁、停机和急停措施；手机断网、APP 退出或断电无法替代 PLC 本机保护，本身也只作为调试工具使用。
+
+build中的安装包是导出后的可以直接安装
